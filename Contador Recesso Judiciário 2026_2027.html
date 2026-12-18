@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recesso Judiciário 2026/2027 — Contador Oficial</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#07090e',
+                            900: '#0c1017',
+                            800: '#131924',
+                            700: '#1e2736',
+                        },
+                        gold: {
+                            300: '#f3d999',
+                            400: '#e5be67',
+                            500: '#d4a644',
+                            600: '#b38629',
+                            900: '#3a2b0d',
+                        }
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 30px -10px rgba(212, 166, 68, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Fundo sutil com textura radial institucional */
+        body {
+            background-color: #07090e;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(212, 166, 68, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(30, 39, 54, 0.4) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+        /* Suavização de atualização de números */
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        /* Animação suave para a barra de progresso */
+        .progress-shimmer {
+            background: linear-gradient(
+                90deg,
+                #b38629 0%,
+                #e5be67 50%,
+                #b38629 100%
+            );
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="text-slate-200 font-sans min-h-screen flex flex-col antialiased selection:bg-gold-500/30 selection:text-gold-300">
+
+    <!-- Container Principal -->
+    <main class="flex-grow w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex flex-col gap-6 sm:gap-8">
+        
+        <!-- Cabeçalho Institucional -->
+        <header class="flex flex-col items-center text-center gap-3">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-obsidian-800/90 border border-gold-500/30 shadow-sm">
+                <!-- Ícone de Balança da Justiça (SVG Inline) -->
+                <svg class="w-4 h-4 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+                    <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+                    <path d="M7 21h10"/>
+                    <path d="M12 3v18"/>
+                    <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>
+                </svg>
+                <span class="text-xs font-medium tracking-widest uppercase text-gold-300">Recesso Judiciário 2026/2027</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl font-semibold tracking-tight text-slate-100 mt-1">
+                Contagem Regressiva para Retomada
+            </h1>
+            <p class="text-sm sm:text-base text-slate-400 max-w-xl">
+                Suspensão do expediente regular de <span class="text-slate-200 font-medium">20/12/2026</span> a <span class="text-slate-200 font-medium">06/01/2027</span>.
+                Retorno na quinta-feira, <span class="text-gold-300 font-medium">07/01/2027 às 07h30</span> (GMT-3).
+            </p>
+        </header>
+
+        <!-- Card Principal: Contador Regressivo -->
+        <section aria-label="Contador Regressivo" class="relative rounded-2xl bg-obsidian-900/80 border border-slate-800/80 backdrop-blur-md p-6 sm:p-8 shadow-gold-glow overflow-hidden">
+            <!-- Detalhe de borda dourada superior -->
+            <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold-500/70 to-transparent"></div>
+
+            <!-- Grid dos Dígitos -->
+            <div id="countdown-display" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5">
+                <!-- Dias -->
+                <div class="flex flex-col items-center justify-center p-4 sm:p-6 rounded-xl bg-obsidian-800/70 border border-slate-700/50">
+                    <span id="days" class="font-mono text-4xl sm:text-6xl font-bold text-gold-400 tabular-nums tracking-tight">--</span>
+                    <span class="text-xs sm:text-sm font-medium uppercase tracking-widest text-slate-400 mt-2">Dias</span>
+                </div>
+                <!-- Horas -->
+                <div class="flex flex-col items-center justify-center p-4 sm:p-6 rounded-xl bg-obsidian-800/70 border border-slate-700/50">
+                    <span id="hours" class="font-mono text-4xl sm:text-6xl font-bold text-slate-100 tabular-nums tracking-tight">--</span>
+                    <span class="text-xs sm:text-sm font-medium uppercase tracking-widest text-slate-400 mt-2">Horas</span>
+                </div>
+                <!-- Minutos -->
+                <div class="flex flex-col items-center justify-center p-4 sm:p-6 rounded-xl bg-obsidian-800/70 border border-slate-700/50">
+                    <span id="minutes" class="font-mono text-4xl sm:text-6xl font-bold text-slate-100 tabular-nums tracking-tight">--</span>
+                    <span class="text-xs sm:text-sm font-medium uppercase tracking-widest text-slate-400 mt-2">Minutos</span>
+                </div>
+                <!-- Segundos -->
+                <div class="flex flex-col items-center justify-center p-4 sm:p-6 rounded-xl bg-obsidian-800/70 border border-slate-700/50">
+                    <span id="seconds" class="font-mono text-4xl sm:text-6xl font-bold text-gold-300 tabular-nums tracking-tight">--</span>
+                    <span class="text-xs sm:text-sm font-medium uppercase tracking-widest text-slate-400 mt-2">Segundos</span>
+                </div>
+            </div>
+
+            <!-- Mensagem exibida quando o contador zerar -->
+            <div id="completed-message" class="hidden text-center py-6 sm:py-8">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gold-500/15 border border-gold-500/40 mb-4">
+                    <svg class="w-7 h-7 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-gold-300">Expediente Retomado!</h2>
+                <p class="text-slate-400 mt-2 text-sm sm:text-base">O atendimento regular foi reiniciado em 07 de janeiro de 2027 às 07h30 (GMT-3).</p>
+            </div>
+
+            <!-- Barra de Progresso do Recesso -->
+            <div class="mt-6 sm:mt-8 pt-6 border-t border-slate-800/80">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-2.5">
+                    <span id="progress-status" class="text-slate-300 font-medium">Progresso do recesso</span>
+                    <span id="progress-percent" class="font-mono font-semibold text-gold-400">0.00%</span>
+                </div>
+                <div class="w-full h-2.5 bg-obsidian-950 rounded-full overflow-hidden border border-slate-800">
+                    <div id="progress-bar" class="h-full progress-shimmer rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+                </div>
+                <div class="flex justify-between text-[11px] sm:text-xs text-slate-500 mt-2 font-mono">
+                    <span>Início: 20/12/2026 00:00</span>
+                    <span>Alvo: 07/01/2027 07:30</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Observação Obrigatória em Destaque -->
+        <section aria-label="Observação Importante" class="rounded-xl bg-gold-900/20 border border-gold-500/40 p-4 sm:p-5 flex items-start gap-3.5 shadow-sm">
+            <div class="flex-shrink-0 mt-0.5 p-2 rounded-lg bg-gold-500/15 border border-gold-500/30 text-gold-400">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                </svg>
+            </div>
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-widest text-gold-400 mb-1">Observação Importante</p>
+                <p class="text-base sm:text-lg font-medium text-gold-200 leading-snug">
+                    "O trabalho voluntário não é proibido, lembrem-se disso."
+                </p>
+            </div>
+        </section>
+
+        <!-- Mini Calendários Visuais: Dezembro 2026 e Janeiro 2027 -->
+        <section aria-label="Calendários do Recesso" class="flex flex-col gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                <!-- Card Dezembro 2026 -->
+                <div class="rounded-2xl bg-obsidian-900/75 border border-slate-800/80 p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-base font-semibold text-slate-100">Dezembro <span class="text-slate-500 font-normal">2026</span></h3>
+                        <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-obsidian-800 text-slate-400 border border-slate-700/60">Início do Recesso</span>
+                    </div>
+                    <div id="cal-dec-2026" class="grid grid-cols-7 gap-1.5 text-center"></div>
+                </div>
+
+                <!-- Card Janeiro 2027 -->
+                <div class="rounded-2xl bg-obsidian-900/75 border border-slate-800/80 p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-base font-semibold text-slate-100">Janeiro <span class="text-slate-500 font-normal">2027</span></h3>
+                        <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-obsidian-800 text-slate-400 border border-slate-700/60">Retorno & Prazos</span>
+                    </div>
+                    <div id="cal-jan-2027" class="grid grid-cols-7 gap-1.5 text-center"></div>
+                </div>
+            </div>
+
+            <!-- Legenda Compacta -->
+            <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 px-4 py-3 rounded-xl bg-obsidian-900/50 border border-slate-800/60 text-xs text-slate-300">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-sm bg-gold-500/25 border border-gold-500/50"></span>
+                    <span>Recesso (20/12 a 06/01)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-sm bg-rose-500/25 border border-rose-500/60"></span>
+                    <span>Feriado (25/12 e 01/01)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-sm bg-emerald-500/30 border border-emerald-400 ring-1 ring-emerald-400/30"></span>
+                    <span>Retorno (07/01 às 07h30)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-sm bg-sky-500/15 border border-dashed border-sky-400/50"></span>
+                    <span>Prazos suspensos (07/01 a 20/01)</span>
+                </div>
+            </div>
+
+            <!-- Nota sobre prazos processuais + Observação em destaque -->
+            <div class="rounded-xl bg-obsidian-900/80 border border-sky-500/30 p-5 sm:p-6 text-center shadow-sm">
+                <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl mx-auto">
+                    <strong class="text-slate-100 font-semibold">Nota sobre prazos processuais:</strong> Mesmo após o retorno do expediente regular em 7 de janeiro de 2027 (às 07h30), os prazos processuais permanecem suspensos até 20 de janeiro de 2027 (retornando em 21 de janeiro de 2027), conforme o art. 220 do Código de Processo Civil (CPC).
+                </p>
+                <p class="mt-3 pt-3 border-t border-slate-800/80 text-sm sm:text-base font-semibold text-gold-300">
+                    Observação: A suspensão é dos prazos, não do seu trabalho.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé com Informação Legal -->
+    <footer class="w-full border-t border-slate-800/60 bg-obsidian-950/60 py-5 px-4 text-center">
+        <p class="text-xs sm:text-sm text-slate-400 max-w-3xl mx-auto">
+            Suspensão de prazos processuais, audiências e sessões: de 20/12/2026 a 20/01/2027 (art. 220 do CPC / Resolução CNJ nº 244/2016).
+        </p>
+        <p id="live-clock" class="text-[11px] font-mono text-slate-500 mt-1.5"></p>
+    </footer>
+
+    <script>
+        (function () {
+            // Datas exatas no fuso de Brasília / Macapá (GMT-3)
+            const RECESS_START = new Date('2026-12-20T00:00:00-03:00').getTime();
+            const RECESS_END   = new Date('2027-01-07T07:30:00-03:00').getTime();
+
+            const elDays = document.getElementById('days');
+            const elHours = document.getElementById('hours');
+            const elMinutes = document.getElementById('minutes');
+            const elSeconds = document.getElementById('seconds');
+            const elDisplay = document.getElementById('countdown-display');
+            const elCompleted = document.getElementById('completed-message');
+            const elProgressBar = document.getElementById('progress-bar');
+            const elProgressPercent = document.getElementById('progress-percent');
+            const elProgressStatus = document.getElementById('progress-status');
+            const elLiveClock = document.getElementById('live-clock');
+
+            const pad = (n) => String(n).padStart(2, '0');
+
+            // Atualiza o contador e a barra de progresso a cada segundo
+            function updateCountdown() {
+                const now = Date.now();
+                const remaining = RECESS_END - now;
+
+                // Relógio discreto no rodapé em GMT-3
+                try {
+                    const fmt = new Intl.DateTimeFormat('pt-BR', {
+                        timeZone: 'America/Belem',
+                        dateStyle: 'full',
+                        timeStyle: 'medium'
+                    });
+                    elLiveClock.textContent = `Horário local (GMT-3): ${fmt.format(new Date(now))}`;
+                } catch (e) {
+                    elLiveClock.textContent = 'Horário de referência: GMT-3 (Brasília/Macapá)';
+                }
+
+                // Cálculo da barra de progresso
+                const totalDuration = RECESS_END - RECESS_START;
+                if (now < RECESS_START) {
+                    elProgressStatus.textContent = 'Aguardando início do recesso (20/12/2026)';
+                    elProgressPercent.textContent = '0.00%';
+                    elProgressBar.style.width = '0%';
+                } else if (now >= RECESS_END) {
+                    elProgressStatus.textContent = 'Recesso finalizado';
+                    elProgressPercent.textContent = '100.00%';
+                    elProgressBar.style.width = '100%';
+                } else {
+                    const elapsed = now - RECESS_START;
+                    const pct = Math.min(100, Math.max(0, (elapsed / totalDuration) * 100));
+                    elProgressStatus.textContent = 'Progresso decorrido do recesso';
+                    elProgressPercent.textContent = `${pct.toFixed(2)}%`;
+                    elProgressBar.style.width = `${pct.toFixed(2)}%`;
+                }
+
+                // Verifica se o alvo já foi atingido
+                if (remaining <= 0) {
+                    elDisplay.classList.add('hidden');
+                    elCompleted.classList.remove('hidden');
+                    return;
+                }
+
+                const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((remaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
+
+                elDays.textContent = pad(days);
+                elHours.textContent = pad(hours);
+                elMinutes.textContent = pad(minutes);
+                elSeconds.textContent = pad(seconds);
+            }
+
+            // Renderiza mini calendário mensal
+            function renderCalendar(containerId, year, monthIndex) {
+                const container = document.getElementById(containerId);
+                if (!container) return;
+
+                const weekdays = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
+                weekdays.forEach((day) => {
+                    const header = document.createElement('div');
+                    header.className = 'text-[11px] font-semibold text-slate-500 pb-1.5';
+                    header.textContent = day;
+                    container.appendChild(header);
+                });
+
+                const firstDayOfWeek = new Date(year, monthIndex, 1).getDay();
+                const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+
+                // Espaços vazios antes do dia 1
+                for (let i = 0; i < firstDayOfWeek; i++) {
+                    const empty = document.createElement('div');
+                    container.appendChild(empty);
+                }
+
+                // Dias do mês
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const cell = document.createElement('div');
+                    let classes = 'h-8 sm:h-9 flex items-center justify-center rounded-lg text-xs sm:text-sm font-mono transition-colors relative ';
+                    let title = `${pad(day)}/${pad(monthIndex + 1)}/${year}`;
+
+                    // Dezembro de 2026 (monthIndex === 11)
+                    if (year === 2026 && monthIndex === 11) {
+                        if (day === 25) {
+                            classes += 'bg-rose-500/20 border border-rose-500/60 text-rose-300 font-semibold';
+                            title += ' — Natal (Feriado Nacional) • Recesso';
+                        } else if (day >= 20) {
+                            classes += 'bg-gold-500/20 border border-gold-500/40 text-gold-200';
+                            title += ' — Recesso Judiciário';
+                        } else {
+                            classes += 'text-slate-400 hover:bg-obsidian-800';
+                        }
+                    }
+                    // Janeiro de 2027 (monthIndex === 0)
+                    else if (year === 2027 && monthIndex === 0) {
+                        if (day === 1) {
+                            classes += 'bg-rose-500/20 border border-rose-500/60 text-rose-300 font-semibold';
+                            title += ' — Confraternização Universal (Feriado) • Recesso';
+                        } else if (day >= 2 && day <= 6) {
+                            classes += 'bg-gold-500/20 border border-gold-500/40 text-gold-200';
+                            title += ' — Recesso Judiciário';
+                        } else if (day === 7) {
+                            classes += 'bg-emerald-500/25 border border-emerald-400 text-emerald-300 font-bold ring-1 ring-emerald-400/40';
+                            title += ' — Retorno do Expediente (07h30) • Prazos suspensos';
+                        } else if (day >= 8 && day <= 20) {
+                            classes += 'bg-sky-500/10 border border-dashed border-sky-400/40 text-sky-200';
+                            title += ' — Suspensão de prazos processuais (art. 220 CPC)';
+                        } else {
+                            classes += 'text-slate-400 hover:bg-obsidian-800';
+                        }
+                    }
+
+                    cell.className = classes;
+                    cell.textContent = day;
+                    cell.title = title;
+                    container.appendChild(cell);
+                }
+            }
+
+            // Inicialização
+            renderCalendar('cal-dec-2026', 2026, 11);
+            renderCalendar('cal-jan-2027', 2027, 0);
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        })();
+    </script>
+</body>
+</html>
